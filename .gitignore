@@ -1,0 +1,20 @@
+# Datasets are downloaded by scripts/download_data.py, never committed (licences + size)
+data/raw/
+data/processed/*
+!data/processed/.gitkeep
+
+# Model weights / LoRA adapters
+checkpoints/
+*.safetensors
+*.bin
+*.pt
+
+# Secrets (API keys)
+.env
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/

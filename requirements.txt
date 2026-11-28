@@ -1,0 +1,18 @@
+# Phase 2 - data
+textstat>=0.7
+pandas>=2.0
+nltk>=3.8
+
+# Phase 3 - pipeline and LoRA (install when you reach it; needs a GPU for training)
+# torch
+# transformers>=4.40
+# peft>=0.10
+# datasets
+# accelerate
+# sentence-transformers
+
+# Phase 4 - evaluation
+# easse  ->  pip install git+https://github.com/feralvam/easse.git
+# bert-score
+# scipy
+# statsmodels

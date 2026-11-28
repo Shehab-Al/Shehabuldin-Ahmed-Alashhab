@@ -1,1 +1,65 @@
-# Shehabuldin-Ahmed-Alashhab
+# AI-Based English Text Simplification for Non-Native English Speakers Using LLMs
+
+**STINK3114 Natural Language Processing - Universiti Utara Malaysia**
+Shehabuldin Ahmed Alashhab (297124) - Lecturer: Assoc. Prof. Ts. Dr. Juhaida Abu Bakar
+
+A proficiency-aware simplification pipeline: complexity assessment -> CEFR-conditioned
+LLM simplification (A2 / B1 / B2) -> NLI meaning verification -> optional glossary.
+
+## Quick start
+
+```bash
+git clone https://github.com/Shehab-Al/shehabuldin-ahmed-alashhab.git
+cd shehabuldin-ahmed-alashhab
+python -m venv .venv && .venv\Scripts\activate      # Windows  (Linux/Mac: source .venv/bin/activate)
+pip install -r requirements.txt
+python -m nltk.downloader cmudict                   # needed by textstat for FKGL
+python scripts/download_data.py                     # ASSET, WikiLarge, OneStopEnglish -> data/raw/
+python scripts/data_stats.py                        # corpus statistics
+```
+
+## Data
+
+Datasets are **not stored in this repository** (licences and size). `download_data.py` fetches them
+from the official sources:
+
+| Corpus | Role in the study | Size | Source |
+|---|---|---|---|
+| WikiLarge | Main training pairs (filtered) | 296,402 train / 992 valid / 359 test | [dress-data](https://github.com/louismartin/dress-data) |
+| OneStopEnglish | Level-labelled pairs (Ele->A2, Int->B1, Adv->B2) | 189 articles x 3 levels; 5,994 aligned sentence pairs | [OneStopEnglishCorpus](https://github.com/nishkalavallabhi/OneStopEnglishCorpus) (CC BY-SA 4.0) |
+| ASSET | Tuning + reference-based evaluation (no training) | 2,000 valid / 359 test, 10 references each | [facebookresearch/asset](https://github.com/facebookresearch/asset) (CC BY-NC 4.0) |
+
+## Repository layout
+
+```
+scripts/download_data.py   fetch corpora                          (Phase 2)
+scripts/data_stats.py      descriptive statistics                 (Phase 2)
+src/data/loaders.py        unified loaders for the three corpora  (Phase 2)
+src/pipeline/stages.py     Stage 1-4 of the pipeline (Fig. 1-B)   (Phase 3)
+src/baselines/             B1 identity, B2 lexical simplification (Phase 3)
+src/train/                 LoRA fine-tuning (S4)                  (Phase 3)
+src/eval/                  SARI, FKGL, SLE, BERTScore, NLI        (Phase 4)
+prompts/                   prompt templates (proposal Appendix A)
+results/                   result tables and figures
+```
+
+## Experimental conditions (proposal Section 3.4)
+
+| ID | System |
+|---|---|
+| B1 | Identity (no change) |
+| B2 | Lexical simplification (MLM substitutes + frequency ranking) |
+| S1 | Zero-shot LLM, generic "simplify" prompt |
+| S2 | Zero-shot LLM, CEFR-conditioned prompt |
+| S3 | Few-shot CEFR-conditioned LLM |
+| S4 | LoRA fine-tuned open-weight LLM with CEFR control prefix |
+| S5 | Best of S2-S4 + verification (+ glossary) |
+
+## Progress
+
+- [x] Phase 1 - Literature review and proposal
+- [x] Phase 2 - Data download and loaders
+- [ ] Phase 2 - Cleaning, filtering, CEFR labelling, train/dev/test splits
+- [ ] Phase 3 - Pipeline, baselines, LoRA fine-tuning
+- [ ] Phase 4 - Automatic evaluation, expert rating, reader study
+- [ ] Phase 5 - Analysis and final report
