@@ -16,6 +16,7 @@ pip install -r requirements.txt
 python -m nltk.downloader cmudict                   # needed by textstat for FKGL
 python scripts/download_data.py                     # ASSET, WikiLarge, OneStopEnglish -> data/raw/
 python scripts/data_stats.py                        # corpus statistics
+python scripts/prepare_data.py                      # clean, filter, CEFR-label, split -> data/processed/
 ```
 
 ## Data
@@ -34,6 +35,9 @@ from the official sources:
 ```
 scripts/download_data.py   fetch corpora                          (Phase 2)
 scripts/data_stats.py      descriptive statistics                 (Phase 2)
+scripts/prepare_data.py    cleaning, CEFR labels, splits          (Phase 2)
+src/data/clean.py          filtering rules and thresholds         (Phase 2)
+src/data/cefr.py           CEFR classifier (features + logreg)    (Phase 2)
 src/data/loaders.py        unified loaders for the three corpora  (Phase 2)
 src/pipeline/stages.py     Stage 1-4 of the pipeline (Fig. 1-B)   (Phase 3)
 src/baselines/             B1 identity, B2 lexical simplification (Phase 3)
@@ -59,7 +63,7 @@ results/                   result tables and figures
 
 - [x] Phase 1 - Literature review and proposal
 - [x] Phase 2 - Data download and loaders
-- [ ] Phase 2 - Cleaning, filtering, CEFR labelling, train/dev/test splits
+- [x] Phase 2 - Cleaning, filtering, CEFR labelling, train/dev/test splits (see results/data_preparation.md)
 - [ ] Phase 3 - Pipeline, baselines, LoRA fine-tuning
 - [ ] Phase 4 - Automatic evaluation, expert rating, reader study
 - [ ] Phase 5 - Analysis and final report

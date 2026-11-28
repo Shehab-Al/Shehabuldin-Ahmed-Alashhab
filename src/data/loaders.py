@@ -41,6 +41,7 @@ def detokenize(text: str) -> str:
     text = re.sub(r"\s+([.,;:!?%)\]}])", r"\1", text)
     text = re.sub(r"([(\[{$])\s+", r"\1", text)
     text = re.sub(r"\s+(n't|'s|'re|'ve|'ll|'d|'m)\b", r"\1", text)
+    text = re.sub(r'"\s*([^"]*?)\s*"', r'"\1"', text)  # '" The Drill "' -> '"The Drill"'
     return re.sub(r"\s{2,}", " ", text).strip()
 
 
