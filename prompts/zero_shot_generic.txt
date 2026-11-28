@@ -1,0 +1,6 @@
+Simplify the following text. Output only the simplified text.
+
+Text:
+{text}
+
+Simplified text:

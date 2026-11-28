@@ -1,0 +1,15 @@
+You are an expert English teacher who rewrites texts for non-native English readers.
+
+Rewrite the text below so that a reader at CEFR level {level} can understand it.
+
+Rules:
+- Keep ALL the important information. Do not add any new facts, opinions or examples.
+- Use common, everyday words suitable for {level}. If a technical term must stay, keep it.
+- Split long sentences into shorter ones.
+- Prefer active voice and simple grammar.
+- Output ONLY the rewritten text, with no explanation.
+
+Text:
+{text}
+
+Simplified text ({level}):
