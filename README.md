@@ -19,6 +19,24 @@ python scripts/data_stats.py                        # corpus statistics
 python scripts/prepare_data.py                      # clean, filter, CEFR-label, split -> data/processed/
 ```
 
+## Phase 3a - running the LLM systems (S1-S3)
+
+1. Get a free Gemini API key at https://aistudio.google.com/apikey
+2. Create a file named `.env` in the project folder (it is git-ignored):
+   ```
+   GEMINI_API_KEY=your-key-here
+   GEMINI_MODEL=gemini-2.5-flash
+   ```
+3. Run:
+   ```bash
+   py scripts/run_simplify.py --system S2 --dataset onestopenglish --dry-run    # see the prompt
+   py scripts/run_simplify.py --system S2 --dataset onestopenglish --limit 5    # trial
+   py scripts/run_simplify.py --system S2 --dataset onestopenglish              # full test set
+   ```
+Outputs: `results/outputs/<system>/test_<dataset>.jsonl` (model id, temperature and date saved with each row).
+If the free daily quota runs out, run the same command again later; finished rows are skipped.
+Few-shot exemplars (S3) are hand-picked from the train split: `prompts/few_shot_examples.json`.
+
 ## Data
 
 Datasets are **not stored in this repository** (licences and size). `download_data.py` fetches them
@@ -39,7 +57,9 @@ scripts/prepare_data.py    cleaning, CEFR labels, splits          (Phase 2)
 src/data/clean.py          filtering rules and thresholds         (Phase 2)
 src/data/cefr.py           CEFR classifier (features + logreg)    (Phase 2)
 src/data/loaders.py        unified loaders for the three corpora  (Phase 2)
+src/llm.py                 Gemini wrapper (retry, quota, logging) (Phase 3a)
 src/pipeline/stages.py     Stage 1-4 of the pipeline (Fig. 1-B)   (Phase 3)
+scripts/run_simplify.py    run B1/S1/S2/S3 on a test set          (Phase 3a)
 src/baselines/             B1 identity, B2 lexical simplification (Phase 3)
 src/train/                 LoRA fine-tuning (S4)                  (Phase 3)
 src/eval/                  SARI, FKGL, SLE, BERTScore, NLI        (Phase 4)
@@ -64,6 +84,7 @@ results/                   result tables and figures
 - [x] Phase 1 - Literature review and proposal
 - [x] Phase 2 - Data download and loaders
 - [x] Phase 2 - Cleaning, filtering, CEFR labelling, train/dev/test splits (see results/data_preparation.md)
-- [ ] Phase 3 - Pipeline, baselines, LoRA fine-tuning
+- [x] Phase 3a - Complexity assessment, prompting systems S1-S3, identity baseline B1
+- [ ] Phase 3b - Lexical baseline B2, NLI verification, LoRA fine-tuning S4 (Colab)
 - [ ] Phase 4 - Automatic evaluation, expert rating, reader study
 - [ ] Phase 5 - Analysis and final report

@@ -170,7 +170,7 @@ def main():
 
     model = train_cefr_classifier(texts, which)
     means, cuts = calibrate_cuts(model, texts, which)
-    log(f"- Mean difficulty score on dev articles (A2=0 ... B2=2): "
+    log("- Mean difficulty score on dev articles (A2=0 ... B2=2): "
         + ", ".join(f"{k} {v:.3f}" for k, v in means.items()))
     log(f"- Label cut points: A2 < {cuts[0]:.3f} <= B1 < {cuts[1]:.3f} <= B2")
     dev_pairs = [p for p in pairs if which[p["article"]] == "dev"]

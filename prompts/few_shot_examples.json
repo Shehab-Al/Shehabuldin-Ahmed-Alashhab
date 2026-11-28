@@ -1,0 +1,54 @@
+{
+  "_note": "Hand-picked from the TRAIN split (ids traceable to data/processed/train.jsonl). Criteria: real rewording (not only deletion), meaning preserved, no encoding damage. Edit freely; document any change in the report.",
+  "A2": [
+    {
+      "id": "ose-adv-ele-1747",
+      "source": "How does he feel watching football on TV when a referee gets vilified?",
+      "target": "How does he feel when he watches football on TV and a referee is attacked?"
+    },
+    {
+      "id": "ose-adv-ele-550",
+      "source": "Mama Fresh is a family firm that has been selling injera to top restaurants and hotels in the Ethiopian capital for years.",
+      "target": "Mama Fresh is a family company that sells injera to top restaurants and hotels in the Ethiopian capital."
+    },
+    {
+      "id": "ose-adv-ele-1589",
+      "source": "His billing, The Beale Street Blues Boy, was shortened to Blues Boy King and thence to BB.",
+      "target": "He was known as The Beale Street Blues Boy but this was shortened to Blues Boy King and then to BB."
+    }
+  ],
+  "B1": [
+    {
+      "id": "ose-adv-int-1208",
+      "source": "They are also understood to be extremely intelligent and capable of using tools.",
+      "target": "They are also extremely intelligent and can use tools."
+    },
+    {
+      "id": "ose-adv-int-124",
+      "source": "So popular was his campaign at the end of 2012 to entice donations from the public that within 40 days he had raised a colossal 400,000.",
+      "target": "His campaign to get donations from the public was so popular that within 40 days he had raised 400,000."
+    },
+    {
+      "id": "ose-adv-int-1118",
+      "source": "More difficult still could be navigating the legal permissions to copy and store software before it dies.",
+      "target": "It could be even more difficult to obtain the legal permissions to copy and store software before it dies."
+    }
+  ],
+  "B2": [
+    {
+      "id": "wikilarge-train-110973",
+      "source": "He wrote a great deal of religious music, including large-scale masses: but also many dances, divertimenti, serenades, and other forms of light entertainment.",
+      "target": "He also wrote a lot of religious music, including masses, as well as popular music like dances, divertimenti and serenades."
+    },
+    {
+      "id": "wikilarge-train-272532",
+      "source": "Social activist and Wikipedia critic Daniel Brandt then reported the identity discrepancy to The New Yorker.",
+      "target": "Social activist and Wikipedia critic Daniel Brandt then told \"The New Yorker\" about the difference in profiles."
+    },
+    {
+      "id": "wikilarge-train-23325",
+      "source": "Judd Apatow (born December 6, 1967) is an Emmy Award-winning American film producer, screenwriter, director and former stand-up comedian.",
+      "target": "Judd Apatow (born December 6, 1967) is an American film producer, director, and screenwriter."
+    }
+  ]
+}
