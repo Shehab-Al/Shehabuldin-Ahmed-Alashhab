@@ -40,11 +40,17 @@ def main():
     ap.add_argument("--split", default="test", choices=["dev", "test"])
     ap.add_argument("--asset-level", default="B1", choices=list(stages.CEFR_TARGETS))
     ap.add_argument("--limit", type=int, help="only the first N rows (for trials)")
+    ap.add_argument("--sample", action="store_true",
+                    help="only the evaluation sample in data/test_sample_ids.json (100 OSE + 80 ASSET)")
     ap.add_argument("--delay", type=float, default=4.0, help="seconds between requests (free tier ~15/min)")
     ap.add_argument("--dry-run", action="store_true", help="print the first prompt and exit")
     args = ap.parse_args()
 
-    rows = load_rows(args.split, args.dataset)[: args.limit]
+    rows = load_rows(args.split, args.dataset)
+    if args.sample:
+        keep = set(json.loads((ROOT / "data" / "test_sample_ids.json").read_text(encoding="utf-8"))[args.dataset])
+        rows = [r for r in rows if r["id"] in keep]
+    rows = rows[: args.limit]
     for r in rows:
         r["target_level"] = r["level"] or args.asset_level
 
@@ -66,10 +72,12 @@ def main():
         from src.llm import DailyQuotaExceeded, Gemini
         llm = Gemini()
         meta = llm.meta()
-        print(f"model={meta['model']} temperature={meta['temperature']} date={meta['access_date']}")
+        print(f"model={meta['model']} temperature={meta['temperature']} thinking={meta['thinking']} "
+              f"date={meta['access_date']}")
 
     with out_path.open("a", encoding="utf-8") as f:
         for i, r in enumerate(todo, 1):
+            t0 = time.time()
             if args.system == "B1":
                 output = r["source"]
             else:
@@ -79,13 +87,14 @@ def main():
                     print(f"\nDaily free quota reached after {i - 1} new rows. Progress saved - "
                           "run the same command tomorrow to continue.")
                     return
+                meta = llm.meta()  # thinking level may have been adjusted on the first call
                 time.sleep(args.delay)
             f.write(json.dumps({"id": r["id"], "system": args.system, "dataset": args.dataset,
                                 "target_level": r["target_level"], "source": r["source"],
                                 "output": output, **(meta or {})}, ensure_ascii=False) + "\n")
             f.flush()
-            if i % 25 == 0 or i == len(todo):
-                print(f"  {len(done) + i}/{len(rows)}")
+            if args.system != "B1" or i % 50 == 0 or i == len(todo):
+                print(f"  {len(done) + i}/{len(rows)}  ({time.time() - t0:.1f}s)")
     print("Finished.")
 
 

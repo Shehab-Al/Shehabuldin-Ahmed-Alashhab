@@ -9,10 +9,10 @@ joblib
 # Phase 3a - proprietary LLM (S1-S3)
 google-genai>=1.0
 
-# Phase 3 - pipeline and LoRA (install when you reach it; needs a GPU for training)
+# Phase 3b - B2 / LoRA / NLI (preinstalled in Google Colab except peft; needs a GPU)
 # torch
-# transformers>=4.40
-# peft>=0.10
+# transformers>=4.56
+# peft>=0.13
 # datasets
 # accelerate
 # sentence-transformers
