@@ -1,0 +1,290 @@
+[
+ {
+  "id": "TC01",
+  "title": "Invalid credentials are rejected with an error message",
+  "req": "FR 1.1, UC_ACC_01 alt. flow",
+  "status": "PASS",
+  "seconds": 0.54,
+  "note": ""
+ },
+ {
+  "id": "TC02",
+  "title": "Member login redirects to the member dashboard (role-based redirect)",
+  "req": "FR 1.1, 1.2",
+  "status": "PASS",
+  "seconds": 0.35,
+  "note": ""
+ },
+ {
+  "id": "TC03",
+  "title": "Staff login requires email OTP; wrong code rejected, correct code accepted",
+  "req": "FR 1.4",
+  "status": "PASS",
+  "seconds": 0.55,
+  "note": ""
+ },
+ {
+  "id": "TC04",
+  "title": "Role-based access control blocks a member from admin pages",
+  "req": "FR 1.2, NFR 4.1",
+  "status": "PASS",
+  "seconds": 0.93,
+  "note": ""
+ },
+ {
+  "id": "TC05",
+  "title": "Submit EN complaint \u2192 unique ticket ID + AI category (Payment) with confidence",
+  "req": "FR 2.1, 2.2, 2.3, 2.4",
+  "status": "PASS",
+  "seconds": 0.79,
+  "note": ""
+ },
+ {
+  "id": "TC06",
+  "title": "Submit BM complaint \u2192 classified as Technical Issue",
+  "req": "FR 2.1, 2.3; NFR 1.2",
+  "status": "PASS",
+  "seconds": 0.8,
+  "note": ""
+ },
+ {
+  "id": "TC07",
+  "title": "Complaint form validation highlights missing fields",
+  "req": "UC_COM_01 alt. flow",
+  "status": "PASS",
+  "seconds": 0.68,
+  "note": ""
+ },
+ {
+  "id": "TC08",
+  "title": "Classifier outage: complaint still accepted and flagged for manual triage",
+  "req": "NFR 3.2, 3.1",
+  "status": "PASS",
+  "seconds": 2.06,
+  "note": "ticket CMP-1046 stored"
+ },
+ {
+  "id": "TC09",
+  "title": "Member tracks a complaint: search, detail view and status timeline",
+  "req": "FR 2.6",
+  "status": "PASS",
+  "seconds": 0.67,
+  "note": ""
+ },
+ {
+  "id": "TC10",
+  "title": "Chatbot (EN) answers ticket status from live data",
+  "req": "FR 3.1, UC_CHAT_01",
+  "status": "PASS",
+  "seconds": 1.07,
+  "note": ""
+ },
+ {
+  "id": "TC11",
+  "title": "Chatbot (BM) detects Malay and answers renewal date in BM",
+  "req": "FR 3.1; NFR 1.2; \u00a73.7.2 language detection",
+  "status": "PASS",
+  "seconds": 1.11,
+  "note": ""
+ },
+ {
+  "id": "TC12",
+  "title": "Out-of-scope question \u2192 low confidence \u2192 escalation offered",
+  "req": "FR 3.2; \u00a73.7.2 (< 0.70)",
+  "status": "PASS",
+  "seconds": 1.01,
+  "note": ""
+ },
+ {
+  "id": "TC13",
+  "title": "Escalated chat appears live for staff; staff reply delivered to member",
+  "req": "FR 3.2, 3.4 (handover)",
+  "status": "PASS",
+  "seconds": 5.66,
+  "note": ""
+ },
+ {
+  "id": "TC14",
+  "title": "Staff assigns & progresses a complaint; member notified of status change",
+  "req": "FR 2.5, 2.8; UC_COM_02",
+  "status": "PASS",
+  "seconds": 1.72,
+  "note": ""
+ },
+ {
+  "id": "TC15",
+  "title": "Invalid state transitions are not offered (New cannot jump to Resolved)",
+  "req": "State machine Fig. 6",
+  "status": "PASS",
+  "seconds": 0.77,
+  "note": ""
+ },
+ {
+  "id": "TC16",
+  "title": "Insurance renewal without policy ref \u2192 flagged \"Pending Member\"",
+  "req": "FR 4.1, UC_INS_01 alt. flow",
+  "status": "PASS",
+  "seconds": 0.63,
+  "note": ""
+ },
+ {
+  "id": "TC17",
+  "title": "Insurance enquiry with valid policy ref \u2192 reference number, status New",
+  "req": "FR 4.1, UC_INS_01",
+  "status": "PASS",
+  "seconds": 0.64,
+  "note": ""
+ },
+ {
+  "id": "TC18",
+  "title": "Staff records claim follow-up note & status; member sees history",
+  "req": "FR 4.3, 4.5; UC_INS_02",
+  "status": "PASS",
+  "seconds": 1.38,
+  "note": ""
+ },
+ {
+  "id": "TC19",
+  "title": "Language toggle switches the interface to BM and persists",
+  "req": "NFR 1.2",
+  "status": "PASS",
+  "seconds": 1.02,
+  "note": ""
+ },
+ {
+  "id": "TC20",
+  "title": "Admin creates a category; duplicate names are rejected",
+  "req": "FR 5.2, UC_ADM_01 alt. flow",
+  "status": "PASS",
+  "seconds": 5.46,
+  "note": ""
+ },
+ {
+  "id": "TC21",
+  "title": "Admin edits a knowledge-base answer \u2192 chatbot uses the new answer",
+  "req": "FR 5.2; Dependency 4",
+  "status": "PASS",
+  "seconds": 2.03,
+  "note": ""
+ },
+ {
+  "id": "TC22",
+  "title": "Admin creates a user account who can then log in",
+  "req": "FR 5.2, UC_ADM_01",
+  "status": "PASS",
+  "seconds": 1.66,
+  "note": ""
+ },
+ {
+  "id": "TC23",
+  "title": "Audit log records administrative and service actions",
+  "req": "FR 5.3",
+  "status": "PASS",
+  "seconds": 0.74,
+  "note": ""
+ },
+ {
+  "id": "TC24",
+  "title": "Reports export as CSV",
+  "req": "FR 5.3",
+  "status": "PASS",
+  "seconds": 0.78,
+  "note": ""
+ },
+ {
+  "id": "TC25",
+  "title": "New member self-registration then login",
+  "req": "FR 1.1; UC_ACC_01 (Register)",
+  "status": "PASS",
+  "seconds": 0.7,
+  "note": ""
+ },
+ {
+  "id": "TC26",
+  "title": "Password reset request shows neutral confirmation",
+  "req": "FR 1.3",
+  "status": "PASS",
+  "seconds": 0.45,
+  "note": ""
+ },
+ {
+  "id": "TC27",
+  "title": "Renewal reminder generated on login for policies due \u2264 30 days",
+  "req": "FR 4.4",
+  "status": "PASS",
+  "seconds": 0.54,
+  "note": ""
+ },
+ {
+  "id": "TC28",
+  "title": "Staff can filter complaint queue by category/status/manual-triage",
+  "req": "FR 2.7",
+  "status": "PASS",
+  "seconds": 1.15,
+  "note": ""
+ },
+ {
+  "id": "TC29",
+  "title": "Mobile (390\u00d7844): responsive layout, drawer menu, no horizontal overflow",
+  "req": "NFR 6.1",
+  "status": "PASS",
+  "seconds": 1.59,
+  "note": ""
+ },
+ {
+  "id": "TC30",
+  "title": "Performance: page response < 3 s; AI classification < 5 s",
+  "req": "NFR 2.1, 2.2, 2.3",
+  "status": "PASS",
+  "seconds": 1.46,
+  "note": "initial load 0.36s \u00b7 navigation 0.09s \u00b7 live classification 0.79s (incl. 400 ms debounce, server round-trip)"
+ },
+ {
+  "id": "TC31",
+  "title": "Usability-study mode: isolated participant account, task banner, automatic task-success detection",
+  "req": "NFR 1.4 (SUS evaluation support)",
+  "status": "PASS",
+  "seconds": 0.76,
+  "note": ""
+ },
+ {
+  "id": "TC32",
+  "title": "Member rates a resolved complaint (CSAT 1\u20135); rating visible to staff",
+  "req": "Service-quality feedback (new)",
+  "status": "PASS",
+  "seconds": 0.82,
+  "note": ""
+ },
+ {
+  "id": "TC33",
+  "title": "Complaint with a real PDF attachment; staff can open it",
+  "req": "FR 2.1 (attachment), file storage",
+  "status": "PASS",
+  "seconds": 1.49,
+  "note": ""
+ },
+ {
+  "id": "TC34",
+  "title": "Two devices: a staff browser sees a member's new complaint appear live (no reload)",
+  "req": "Multi-user / shared database",
+  "status": "PASS",
+  "seconds": 6.15,
+  "note": "CMP-6105 appeared in the staff queue without reloading"
+ },
+ {
+  "id": "TC35",
+  "title": "Staff confirms the AI category; admin retrains the model on verified cases",
+  "req": "AI continuous improvement (new)",
+  "status": "PASS",
+  "seconds": 2.06,
+  "note": ""
+ },
+ {
+  "id": "TC36",
+  "title": "Public landing page shows live service statistics and sign-in",
+  "req": "Public access (new)",
+  "status": "PASS",
+  "seconds": 0.48,
+  "note": ""
+ }
+]

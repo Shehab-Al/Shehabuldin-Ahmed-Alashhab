@@ -1,0 +1,542 @@
+{
+ "intents": [
+  "check_complaint_status",
+  "submit_insurance_enquiry",
+  "ask_renewal_date",
+  "ask_discount_eligibility",
+  "escalate_to_staff",
+  "greeting_general"
+ ],
+ "train": {
+  "check_complaint_status": {
+   "en": [
+    "check my complaint status",
+    "what is the status of my complaint",
+    "has my complaint been resolved",
+    "track my complaint",
+    "any update on my ticket",
+    "where is my complaint now",
+    "is my ticket still open",
+    "status of ticket CMP-1039",
+    "my complaint progress",
+    "did staff reply to my complaint",
+    "follow up my complaint",
+    "when will my complaint be solved",
+    "show my recent tickets",
+    "list my complaints",
+    "is anyone handling my complaint",
+    "complaint update please",
+    "check ticket status",
+    "what happened to my complaint",
+    "my case status",
+    "track ticket number"
+   ],
+   "bm": [
+    "semak status aduan saya",
+    "apa status aduan saya",
+    "adakah aduan saya sudah selesai",
+    "jejak aduan saya",
+    "ada kemas kini tiket saya",
+    "aduan saya sampai mana",
+    "tiket saya masih dibuka ke",
+    "status tiket CMP-1039",
+    "perkembangan aduan saya",
+    "staf dah balas aduan saya ke",
+    "susulan aduan saya",
+    "bila aduan saya akan selesai",
+    "tunjuk tiket terkini saya",
+    "senarai aduan saya",
+    "ada orang uruskan aduan saya ke",
+    "kemas kini aduan tolong",
+    "semak status tiket",
+    "apa jadi dengan aduan saya",
+    "status kes saya",
+    "jejak nombor tiket"
+   ]
+  },
+  "submit_insurance_enquiry": {
+   "en": [
+    "i want to make an insurance enquiry",
+    "how do i submit an insurance enquiry",
+    "i have a question about my etiqa policy",
+    "follow up my insurance claim",
+    "how to claim my motor takaful",
+    "submit a claim follow up",
+    "i need help with my etiqa insurance",
+    "enquire about medical coverage",
+    "what does my policy cover",
+    "how to make a takaful claim",
+    "claim status with etiqa",
+    "i want to buy insurance",
+    "apply for family takaful",
+    "insurance request form",
+    "my claim was rejected what should i do",
+    "how to add nominee to my policy",
+    "question about my life policy",
+    "new insurance enquiry",
+    "open insurance form",
+    "motor insurance question"
+   ],
+   "bm": [
+    "saya nak buat pertanyaan insurans",
+    "bagaimana hantar pertanyaan insurans",
+    "saya ada soalan tentang polisi etiqa",
+    "susulan tuntutan insurans saya",
+    "macam mana tuntut takaful motor",
+    "hantar susulan tuntutan",
+    "saya perlu bantuan insurans etiqa",
+    "tanya tentang perlindungan perubatan",
+    "apa yang polisi saya lindungi",
+    "cara buat tuntutan takaful",
+    "status tuntutan dengan etiqa",
+    "saya nak beli insurans",
+    "mohon takaful keluarga",
+    "borang permohonan insurans",
+    "tuntutan saya ditolak apa perlu buat",
+    "cara tambah penama dalam polisi",
+    "soalan tentang polisi hayat",
+    "pertanyaan insurans baharu",
+    "buka borang insurans",
+    "soalan insurans motor"
+   ]
+  },
+  "ask_renewal_date": {
+   "en": [
+    "when is my policy renewal date",
+    "when does my policy expire",
+    "renewal date",
+    "when should i renew my insurance",
+    "is my motor policy due soon",
+    "my policy expiry date",
+    "how many days until renewal",
+    "remind me of my renewal",
+    "when is my takaful due",
+    "check renewal due date",
+    "has my policy expired",
+    "renew my policy",
+    "how do i renew my motor takaful",
+    "renewal reminder",
+    "next renewal",
+    "when will my coverage end",
+    "policy due date",
+    "is renewal due this month",
+    "my road tax and insurance renewal",
+    "how to renew"
+   ],
+   "bm": [
+    "bila tarikh pembaharuan polisi saya",
+    "bila polisi saya tamat",
+    "tarikh pembaharuan",
+    "bila saya perlu perbaharui insurans",
+    "polisi motor saya hampir tamat ke",
+    "tarikh tamat polisi saya",
+    "berapa hari lagi pembaharuan",
+    "ingatkan saya tentang pembaharuan",
+    "bila takaful saya perlu dibayar",
+    "semak tarikh akhir pembaharuan",
+    "polisi saya sudah tamat ke",
+    "perbaharui polisi saya",
+    "macam mana nak renew takaful motor",
+    "peringatan pembaharuan",
+    "pembaharuan seterusnya",
+    "bila perlindungan saya tamat",
+    "tarikh akhir polisi",
+    "pembaharuan bulan ini ke",
+    "pembaharuan cukai jalan dan insurans",
+    "cara perbaharui"
+   ]
+  },
+  "ask_discount_eligibility": {
+   "en": [
+    "am i eligible for a discount",
+    "is there a discount for government servants",
+    "sector discount",
+    "discount eligibility",
+    "do teachers get discount",
+    "any discount for private sector employees",
+    "how much discount can i get",
+    "discount for self employed",
+    "is there a member discount on insurance",
+    "cheaper premium for civil servants",
+    "what discounts are available",
+    "can i get rebate on my premium",
+    "discount for my sector",
+    "special price for cooperative members",
+    "promotion on takaful",
+    "eligible for premium discount",
+    "do i qualify for discount",
+    "discount rate for government",
+    "any offer on motor insurance",
+    "how to get discount"
+   ],
+   "bm": [
+    "saya layak dapat diskaun ke",
+    "ada diskaun untuk penjawat awam",
+    "diskaun sektor",
+    "kelayakan diskaun",
+    "cikgu dapat diskaun ke",
+    "ada diskaun untuk pekerja swasta",
+    "berapa diskaun saya boleh dapat",
+    "diskaun untuk bekerja sendiri",
+    "ada diskaun ahli untuk insurans",
+    "premium lebih murah untuk kakitangan kerajaan",
+    "diskaun apa yang ada",
+    "boleh dapat rebat premium",
+    "diskaun untuk sektor saya",
+    "harga istimewa ahli koperasi",
+    "promosi takaful",
+    "layak diskaun premium",
+    "saya layak diskaun tak",
+    "kadar diskaun kerajaan",
+    "ada tawaran insurans motor",
+    "cara dapat diskaun"
+   ]
+  },
+  "escalate_to_staff": {
+   "en": [
+    "talk to staff",
+    "i want to speak to a human",
+    "connect me to an agent",
+    "let me talk to a real person",
+    "i need a staff member",
+    "escalate to staff",
+    "this is not helping",
+    "transfer me to customer service",
+    "can someone call me",
+    "i want to make a formal complaint",
+    "speak with an officer",
+    "get me a human agent",
+    "contact staff please",
+    "you did not answer my question",
+    "human support",
+    "call me back",
+    "i want to complain to manager",
+    "live agent",
+    "talk to someone",
+    "need human help"
+   ],
+   "bm": [
+    "nak cakap dengan staf",
+    "saya nak bercakap dengan manusia",
+    "sambungkan saya kepada ejen",
+    "saya nak cakap dengan orang sebenar",
+    "saya perlukan kakitangan",
+    "hubungkan dengan staf",
+    "ini tak membantu",
+    "pindahkan saya ke khidmat pelanggan",
+    "boleh seseorang telefon saya",
+    "saya nak buat aduan rasmi",
+    "bercakap dengan pegawai",
+    "saya nak ejen manusia",
+    "hubungi staf tolong",
+    "awak tak jawab soalan saya",
+    "sokongan manusia",
+    "telefon saya semula",
+    "saya nak adu kepada pengurus",
+    "ejen langsung",
+    "nak cakap dengan seseorang",
+    "perlu bantuan manusia"
+   ]
+  },
+  "greeting_general": {
+   "en": [
+    "hi",
+    "hello",
+    "good morning",
+    "good afternoon",
+    "hey there",
+    "how are you",
+    "who are you",
+    "what can you do",
+    "thank you",
+    "thanks a lot",
+    "bye",
+    "help",
+    "what services do you offer",
+    "nice to meet you",
+    "good evening",
+    "hello assistant",
+    "are you a bot",
+    "what is ai-cms",
+    "ok thanks",
+    "start"
+   ],
+   "bm": [
+    "hai",
+    "helo",
+    "selamat pagi",
+    "selamat petang",
+    "assalamualaikum",
+    "apa khabar",
+    "siapa awak",
+    "apa awak boleh buat",
+    "terima kasih",
+    "terima kasih banyak",
+    "selamat tinggal",
+    "tolong",
+    "apa perkhidmatan yang ada",
+    "gembira berkenalan",
+    "selamat malam",
+    "helo pembantu",
+    "awak bot ke",
+    "apa itu ai-cms",
+    "ok terima kasih",
+    "mula"
+   ]
+  }
+ },
+ "test": [
+  [
+   "could you tell me where my complaint stands",
+   "check_complaint_status",
+   "en"
+  ],
+  [
+   "any news about ticket CMP-1042",
+   "check_complaint_status",
+   "en"
+  ],
+  [
+   "is my reported issue fixed yet",
+   "check_complaint_status",
+   "en"
+  ],
+  [
+   "progress on my complaint please",
+   "check_complaint_status",
+   "en"
+  ],
+  [
+   "status aduan CMP-1042 macam mana",
+   "check_complaint_status",
+   "bm"
+  ],
+  [
+   "aduan saya dah diproses ke belum",
+   "check_complaint_status",
+   "bm"
+  ],
+  [
+   "nak tahu status tiket saya",
+   "check_complaint_status",
+   "bm"
+  ],
+  [
+   "check status aduan saya please",
+   "check_complaint_status",
+   "bm"
+  ],
+  [
+   "i need to ask something about my etiqa claim",
+   "submit_insurance_enquiry",
+   "en"
+  ],
+  [
+   "how can i lodge an insurance claim",
+   "submit_insurance_enquiry",
+   "en"
+  ],
+  [
+   "what is covered under my medical plan",
+   "submit_insurance_enquiry",
+   "en"
+  ],
+  [
+   "help me with a takaful enquiry",
+   "submit_insurance_enquiry",
+   "en"
+  ],
+  [
+   "nak tanya pasal tuntutan etiqa",
+   "submit_insurance_enquiry",
+   "bm"
+  ],
+  [
+   "macam mana nak buat tuntutan insurans",
+   "submit_insurance_enquiry",
+   "bm"
+  ],
+  [
+   "perlindungan pelan perubatan saya apa",
+   "submit_insurance_enquiry",
+   "bm"
+  ],
+  [
+   "saya mahu buat pertanyaan takaful",
+   "submit_insurance_enquiry",
+   "bm"
+  ],
+  [
+   "when do i need to renew my motor policy",
+   "ask_renewal_date",
+   "en"
+  ],
+  [
+   "is my takaful expiring soon",
+   "ask_renewal_date",
+   "en"
+  ],
+  [
+   "what date is my renewal due",
+   "ask_renewal_date",
+   "en"
+  ],
+  [
+   "how long until my policy expires",
+   "ask_renewal_date",
+   "en"
+  ],
+  [
+   "bila polisi motor saya kena renew",
+   "ask_renewal_date",
+   "bm"
+  ],
+  [
+   "takaful saya nak tamat ke",
+   "ask_renewal_date",
+   "bm"
+  ],
+  [
+   "tarikh renew polisi saya bila",
+   "ask_renewal_date",
+   "bm"
+  ],
+  [
+   "berapa lama lagi polisi saya tamat",
+   "ask_renewal_date",
+   "bm"
+  ],
+  [
+   "do civil servants qualify for any discount",
+   "ask_discount_eligibility",
+   "en"
+  ],
+  [
+   "what discount applies to my sector",
+   "ask_discount_eligibility",
+   "en"
+  ],
+  [
+   "is there a cheaper rate for members",
+   "ask_discount_eligibility",
+   "en"
+  ],
+  [
+   "can private employees get discount",
+   "ask_discount_eligibility",
+   "en"
+  ],
+  [
+   "ada diskaun untuk sektor saya",
+   "ask_discount_eligibility",
+   "bm"
+  ],
+  [
+   "penjawat awam layak diskaun berapa",
+   "ask_discount_eligibility",
+   "bm"
+  ],
+  [
+   "ada harga murah untuk ahli",
+   "ask_discount_eligibility",
+   "bm"
+  ],
+  [
+   "ada diskaun untuk sektor?",
+   "ask_discount_eligibility",
+   "bm"
+  ],
+  [
+   "please put me through to a person",
+   "escalate_to_staff",
+   "en"
+  ],
+  [
+   "i would rather talk to an officer",
+   "escalate_to_staff",
+   "en"
+  ],
+  [
+   "get a real staff member to help me",
+   "escalate_to_staff",
+   "en"
+  ],
+  [
+   "i want a human not a bot",
+   "escalate_to_staff",
+   "en"
+  ],
+  [
+   "saya nak staf tolong saya",
+   "escalate_to_staff",
+   "bm"
+  ],
+  [
+   "sambung saya dengan pegawai",
+   "escalate_to_staff",
+   "bm"
+  ],
+  [
+   "nak bercakap dengan kakitangan",
+   "escalate_to_staff",
+   "bm"
+  ],
+  [
+   "saya mahu manusia bukan bot",
+   "escalate_to_staff",
+   "bm"
+  ],
+  [
+   "hello good morning",
+   "greeting_general",
+   "en"
+  ],
+  [
+   "thanks for the help",
+   "greeting_general",
+   "en"
+  ],
+  [
+   "what can this assistant do",
+   "greeting_general",
+   "en"
+  ],
+  [
+   "hey",
+   "greeting_general",
+   "en"
+  ],
+  [
+   "hai selamat pagi",
+   "greeting_general",
+   "bm"
+  ],
+  [
+   "terima kasih atas bantuan",
+   "greeting_general",
+   "bm"
+  ],
+  [
+   "pembantu ini boleh buat apa",
+   "greeting_general",
+   "bm"
+  ],
+  [
+   "salam",
+   "greeting_general",
+   "bm"
+  ]
+ ],
+ "out_of_scope": [
+  "what is the weather in alor setar today",
+  "recommend a good restaurant",
+  "how do i cook nasi lemak",
+  "siapa perdana menteri malaysia",
+  "cuaca hari ini bagaimana",
+  "what is the capital of france",
+  "can you write me a poem",
+  "berapa harga emas hari ini",
+  "who won the football match",
+  "translate this to japanese"
+ ]
+}

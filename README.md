@@ -1,110 +1,94 @@
-# AI-Based English Text Simplification for Non-Native English Speakers Using LLMs
+# AI-CMS — AI-Assisted Customer Management System
 
-**STINK3114 Natural Language Processing - Universiti Utara Malaysia**
-Shehabuldin Ahmed Alashhab (297124) - Lecturer: Assoc. Prof. Ts. Dr. Juhaida Abu Bakar
+**Koperasi Pakar Digital Kedah Berhad (CODEX)** · Final Year Project · Shehabuldin Ahmed Alashhab (297124) · Supervisor: Dr. Mohd Rushdi Idrus
 
-A proficiency-aware simplification pipeline: complexity assessment -> CEFR-conditioned
-LLM simplification (A2 / B1 / B2) -> NLI meaning verification -> optional glossary.
+A bilingual (Bahasa Malaysia / English) web system for member complaints, Etiqa insurance services and an AI chatbot, built from the CODEX Figma wireframes and SRS v2.2.
 
-## Quick start
-
-```bash
-git clone https://github.com/Shehab-Al/shehabuldin-ahmed-alashhab.git
-cd shehabuldin-ahmed-alashhab
-python -m venv .venv && .venv\Scripts\activate      # Windows  (Linux/Mac: source .venv/bin/activate)
-pip install -r requirements.txt
-python -m nltk.downloader cmudict                   # needed by textstat for FKGL
-python scripts/download_data.py                     # ASSET, WikiLarge, OneStopEnglish -> data/raw/
-python scripts/data_stats.py                        # corpus statistics
-python scripts/prepare_data.py                      # clean, filter, CEFR-label, split -> data/processed/
-```
-
-## Phase 3a - running the LLM systems (S1-S3)
-
-1. Get a free Gemini API key at https://aistudio.google.com/apikey
-2. Create a file named `.env` in the project folder (it is git-ignored):
-   ```
-   GEMINI_API_KEY=your-key-here
-   GEMINI_MODEL=gemini-3.5-flash
-   ```
-3. Run:
-   ```bash
-   py scripts/run_simplify.py --system S2 --dataset onestopenglish --dry-run    # see the prompt
-   py scripts/run_simplify.py --system S2 --dataset onestopenglish --limit 5    # trial
-   py scripts/run_simplify.py --system S2 --dataset onestopenglish              # full test set
-   ```
-Time-limited run (free tier ~500 requests/day): add `--sample` to use the fixed evaluation
-sample in `data/test_sample_ids.json` (100 OneStopEnglish + 80 ASSET sentences).
-Then score everything: `py scripts/evaluate.py` -> `results/evaluation.md` and `.csv`.
-
-Outputs: `results/outputs/<system>/test_<dataset>.jsonl` (model id, temperature and date saved with each row).
-If the free daily quota runs out, run the same command again later; finished rows are skipped.
-Few-shot exemplars (S3) are hand-picked from the train split: `prompts/few_shot_examples.json`.
-
-## Phase 3b - GPU part in Google Colab (B2, S4, Stage 3 / S5)
-
-Open `notebooks/phase3_colab.ipynb` in Colab (File -> Open notebook -> GitHub -> paste this repo URL),
-set `Runtime -> Change runtime type -> T4 GPU`, and run all cells (~1 hour). It runs:
-
-| Script | System | Method |
-|---|---|---|
-| `scripts/run_lexical.py` | B2 | BERT fill-mask substitutes for words rarer than Zipf 4.0, frequency-ranked, form-agreeing |
-| `scripts/train_lora.py` | S4 | Qwen2.5-1.5B-Instruct + LoRA (r=16, all projections), "Target level: X" control, 600 steps x 16 |
-| `scripts/verify.py` | S5 | bidirectional NLI (DeBERTa-v3 MNLI); failed outputs fall back to the source |
-| `scripts/evaluate.py` | - | all automatic metrics on the shared evaluation sample |
-
-## Data
-
-Datasets are **not stored in this repository** (licences and size). `download_data.py` fetches them
-from the official sources:
-
-| Corpus | Role in the study | Size | Source |
-|---|---|---|---|
-| WikiLarge | Main training pairs (filtered) | 296,402 train / 992 valid / 359 test | [dress-data](https://github.com/louismartin/dress-data) |
-| OneStopEnglish | Level-labelled pairs (Ele->A2, Int->B1, Adv->B2) | 189 articles x 3 levels; 5,994 aligned sentence pairs | [OneStopEnglishCorpus](https://github.com/nishkalavallabhi/OneStopEnglishCorpus) (CC BY-SA 4.0) |
-| ASSET | Tuning + reference-based evaluation (no training) | 2,000 valid / 359 test, 10 references each | [facebookresearch/asset](https://github.com/facebookresearch/asset) (CC BY-NC 4.0) |
-
-## Repository layout
-
-```
-scripts/download_data.py   fetch corpora                          (Phase 2)
-scripts/data_stats.py      descriptive statistics                 (Phase 2)
-scripts/prepare_data.py    cleaning, CEFR labels, splits          (Phase 2)
-src/data/clean.py          filtering rules and thresholds         (Phase 2)
-src/data/cefr.py           CEFR classifier (features + logreg)    (Phase 2)
-src/data/loaders.py        unified loaders for the three corpora  (Phase 2)
-src/llm.py                 Gemini wrapper (retry, quota, logging) (Phase 3a)
-src/pipeline/stages.py     Stage 1-4 of the pipeline (Fig. 1-B)   (Phase 3)
-scripts/run_simplify.py    run B1/S1/S2/S3 on a test set          (Phase 3a)
-src/baselines/lexical.py   B2 lexical simplification              (Phase 3b)
-src/train/lora.py          S4 LoRA fine-tuning + generation       (Phase 3b)
-src/pipeline/verify.py     Stage 3 NLI verification               (Phase 3b)
-notebooks/phase3_colab.ipynb  runs all GPU steps on free Colab    (Phase 3b)
-src/eval/sari.py           SARI (Xu et al. 2016, EASSE convention) (Phase 4)
-scripts/evaluate.py        all automatic metrics + Wilcoxon tests  (Phase 4)
-prompts/                   prompt templates (proposal Appendix A)
-results/                   result tables and figures
-```
-
-## Experimental conditions (proposal Section 3.4)
-
-| ID | System |
+| Layer | Technology |
 |---|---|
-| B1 | Identity (no change) |
-| B2 | Lexical simplification (MLM substitutes + frequency ranking) |
-| S1 | Zero-shot LLM, generic "simplify" prompt |
-| S2 | Zero-shot LLM, CEFR-conditioned prompt |
-| S3 | Few-shot CEFR-conditioned LLM |
-| S4 | LoRA fine-tuned open-weight LLM with CEFR control prefix |
-| S5 | Best of S2-S4 + verification (+ glossary) |
+| Front end | React 19 + Vite (single-page app, BM/EN, responsive) |
+| Back end | Python 3.12, Flask 3 REST API, JWT sessions, bcrypt passwords, e-mail OTP for staff/admin |
+| Database | PostgreSQL 16 (SQLite for quick local runs) via SQLAlchemy |
+| AI | scikit-learn: TF-IDF + Logistic Regression complaint classifier (Naive Bayes baseline); retrieval-based bilingual chatbot |
+| Hosting | One Render web service + Render PostgreSQL (`render.yaml`) |
 
-## Progress
+---
 
-- [x] Phase 1 - Literature review and proposal
-- [x] Phase 2 - Data download and loaders
-- [x] Phase 2 - Cleaning, filtering, CEFR labelling, train/dev/test splits (see results/data_preparation.md)
-- [x] Phase 3a - Complexity assessment, prompting systems S1-S3, identity baseline B1
-- [x] Phase 3b - Lexical baseline B2, LoRA fine-tuning S4, NLI verification S5 (code; run in Colab)
-- [x] Evaluation script (SARI/FKGL/hard words/significance)
-- [ ] Phase 4 - Automatic evaluation, expert rating, reader study
-- [ ] Phase 5 - Analysis and final report
+## 1. Put it online for testers (no command line)
+
+You need a free **GitHub** account and a free **Render** account (sign up at render.com *with GitHub*). No credit card.
+
+**A. Upload the code to GitHub**
+1. On github.com click **+ → New repository**. Name it `aicms`, choose **Public**, tick **Add a README**, click **Create repository**.
+2. In the new repository click **Add file → Upload files**.
+3. Open the unzipped `aicms-v2` folder on your computer, select **everything inside it** (`backend`, `frontend`, `render.yaml`, `README.md`, `.gitignore`…) and drag it into the browser. Wait until all files are listed.
+4. Click **Commit changes**.
+
+**B. Deploy on Render**
+1. On dashboard.render.com click **New → Blueprint**.
+2. Connect GitHub if asked, pick the `aicms` repository, click **Connect**.
+3. Render reads `render.yaml` and shows **aicms** (web service) and **aicms-db** (PostgreSQL). Click **Apply** (or **Deploy Blueprint**).
+4. Wait 5–8 minutes until the web service says **Live**. Your link looks like `https://aicms-xxxx.onrender.com`.
+5. Open it: you should see the AI-CMS landing page. Sign in with the demo accounts below.
+
+**Good to know (Render free plan)**
+- The site **sleeps after 15 minutes without visitors**; the first visit after that takes about a minute. Open the link yourself a minute before a testing session.
+- The free **database expires 30 days after creation** (14-day grace period). Export study results (Usability Study → Export CSV) and reports before then.
+- Updating the code later: upload the changed files to GitHub again — Render redeploys automatically.
+
+## 2. Run it on your own computer (Windows)
+
+1. Install **Python 3.12** from python.org — tick **“Add python.exe to PATH”** in the installer.
+2. In VS Code open the `backend` folder, then **Terminal → New Terminal** and run:
+   ```
+   pip install -r requirements.txt
+   python run.py
+   ```
+3. Open **http://localhost:5000**. Data is saved in `backend/aicms.db` (SQLite). To use PostgreSQL instead set `DATABASE_URL=postgresql://user:pass@localhost/aicms` before `python run.py`.
+
+The built front end is already inside `backend/static`, so Node.js is **not** needed to run the system. To change the front end: `cd frontend`, `npm install`, `npm run dev` (http://localhost:5173, talks to the Flask server on :5000), then `npm run build` to update `backend/static`.
+
+## 3. Demo accounts (password `demo123`)
+
+| Role | E-mail | Notes |
+|---|---|---|
+| Member | `s.ahmed@codex.my` | complaints, insurance, chatbot, notifications |
+| CODEX staff | `husna@codex.my` | 6-digit OTP is shown on screen in demo mode |
+| Administrator | `rushdi@codex.my` | dashboards, AI performance & retraining, users, audit |
+
+Usability-study participants use the link **`/#/study`** — each gets a private practice account with identical starting data.
+
+## 4. Testing
+
+| Suite | Command | Result |
+|---|---|---|
+| API tests (pytest, 58) | `cd backend && python -m pytest tests -q` | 58/58 pass (SQLite and PostgreSQL) |
+| End-to-end browser tests (Playwright, 36) | `python tests/e2e.py http://localhost:5000/` | 36/36 pass |
+| Load test (50 & 100 concurrent users) | `python tests/load_test.py http://localhost:5000 50 60` | 0 errors; see `tests/load_results_*.json` |
+| AI evaluation | Admin → AI Model Performance | classifier macro-F1 0.909, chatbot intent accuracy 89.6% |
+
+## 5. Configuration (environment variables)
+
+| Variable | Purpose | Default |
+|---|---|---|
+| `DATABASE_URL` | PostgreSQL connection string | SQLite file `backend/aicms.db` |
+| `SECRET_KEY` | signs login tokens (set a long random value in production) | dev value |
+| `DEMO_MODE` | `true` shows OTP codes on screen and keeps e-mails in the Outbox | `true` |
+| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM` | deliver real e-mail | not set (Outbox only) |
+| `WEB_CONCURRENCY`, `THREADS` | server workers / threads | 2 / 8 |
+
+## 6. Project structure
+
+```
+backend/
+  aicms/app.py          REST API (auth, complaints, insurance, chat, admin, study, uploads)
+  aicms/models.py       database schema (17 tables)
+  aicms/seed.py         demo data
+  aicms/ai/             text pre-processing, classifier, chatbot, datasets
+  tests/                pytest API suite
+  static/               built React front end
+  wsgi.py, run.py, gunicorn.conf.py, requirements.txt
+frontend/src/           React source (pages/, components/, store.jsx = API client, bm.js = translations)
+tests/                  e2e.py, load_test.py, results
+render.yaml             one-click deployment
+```

@@ -1,0 +1,38 @@
+{
+ "error_kinds": {},
+ "users": 50,
+ "seconds": 65.9,
+ "requests": 4391,
+ "throughput_rps": 66.6,
+ "errors": 0,
+ "endpoints": {
+  "login": {
+   "n": 50,
+   "p50_ms": 555,
+   "p95_ms": 815,
+   "max_ms": 910,
+   "errors": 0
+  },
+  "bootstrap (dashboard)": {
+   "n": 1447,
+   "p50_ms": 32,
+   "p95_ms": 137,
+   "max_ms": 418,
+   "errors": 0
+  },
+  "classify (AI)": {
+   "n": 1447,
+   "p50_ms": 7,
+   "p95_ms": 33,
+   "max_ms": 133,
+   "errors": 0
+  },
+  "chat (AI)": {
+   "n": 1447,
+   "p50_ms": 23,
+   "p95_ms": 92,
+   "max_ms": 353,
+   "errors": 0
+  }
+ }
+}
